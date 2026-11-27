@@ -35,13 +35,15 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top">Harshana Weligampola</a>
-  <a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#teaching">Teaching</a>
+  <a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#teaching">Teaching</a>
+  <button class="theme" type="button" aria-label="Switch between dark and light theme" title="Switch theme"></button>
 </div></nav>
 
 <main class="wrap" id="top">
@@ -61,8 +63,15 @@
         <a class="btn" href="https://www.linkedin.com/in/harshanasumedha/">LinkedIn</a>
       </div>
     </div>
-    <img src="images/harshana_circle.webp" alt="Harshana Weligampola">
+    <div class="hero-art"><span class="ring" aria-hidden="true"></span><img class="portrait" src="images/portrait.webp" alt="Harshana Weligampola" width="480" height="480"></div>
   </header>
+
+  <div class="facts">
+    <div><b>0.44</b><span>telephoto ratio<br>MetaTele · Optics Express 2026</span></div>
+    <div><b>Oral</b><span>presentation<br>IEEE ICASSP 2026, Barcelona</span></div>
+    <div><b>2×</b><span>research intern<br>Samsung Research America</span></div>
+    <div><b>Bronze</b><span>medal<br>International Physics Olympiad 2015</span></div>
+  </div>
 
   <section id="news">
     <h2>News</h2>
@@ -126,7 +135,7 @@
           <div class="authors">Umar Marikkar*, <b>Harshana Weligampola</b>*, Rumali Perera, Jameel Hassan, <a href="https://suren3141.github.io/">Suren Sritharan</a>, <a href="https://gihan.me/">Gihan Jayatilaka</a>, et al.</div>
           <div class="venue"><em>IEEE ICIIS</em>, 2021 · *equal contribution</div>
           <p class="desc">A forecasting framework for COVID-19 case trends at sub-national resolution.</p>
-          <div class="pl"></div>
+          <div class="pl"><a href="https://arxiv.org/abs/2108.09556">Preprint</a></div>
         </div>
       </article>
       <article class="paper">
@@ -183,6 +192,16 @@
     </div>
   </section>
 
+  <section id="honors">
+    <h2>Honors</h2>
+    <ul class="news">
+      <li><span class="d">2022</span><span><b>Ross Fellowship</b>, Purdue University</span></li>
+      <li><span class="d">2016</span><span><b>1st in country, 62nd worldwide</b> among 3,000+ teams, IEEEXtreme 10.0 programming competition</span></li>
+      <li><span class="d">2015</span><span><b>Bronze medal</b>, International Physics Olympiad, Mumbai</span></li>
+      <li><span class="d">2014</span><span><b>National rank 28</b> of 60,000+ candidates, GCE Advanced Level</span></li>
+    </ul>
+  </section>
+
   <section id="teaching">
     <h2>Teaching</h2>
     <div class="teach">
@@ -191,7 +210,14 @@
     </div>
   </section>
 
-  <footer><span>Design inspired by <a href="https://jonbarron.info">Jon Barron</a>’s template.</span><span>Last updated September 2026</span></footer>
+  <footer><span>Design inspired by <a href="https://jonbarron.info">Jon Barron</a>’s template.</span><span>Last updated November 2026</span></footer>
 </main>
+<script>
+document.querySelector('.theme').onclick=function(){
+  var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';
+  r.dataset.theme=t;
+  try{localStorage.setItem('theme',t)}catch(e){}
+};
+</script>
 </body>
 </html>
